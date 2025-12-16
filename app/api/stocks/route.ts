@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+export const maxDuration = 10;
 
 const STOCK_SYMBOLS = ['TSLA', 'NVDA', 'GOOGL', 'MSFT', 'AMD'];
 
@@ -23,7 +25,8 @@ const withFallback = (reason: string) => NextResponse.json({
 
 export async function GET(): Promise<NextResponse> {
   const symbols = STOCK_SYMBOLS.join(',');
-  const baseUrl = 'https://query1.finance.yahoo.com/v7/finance/quote';
+  const baseUrl = process.env.STOCKS_QUOTES_URL
+    ?? 'https://query1.finance.yahoo.com/v7/finance/quote';
   const url = `${baseUrl}?symbols=${symbols}`;
 
   const controller = new AbortController();
@@ -78,6 +81,7 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json({ quotes, fallback: false });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Failed to fetch live quotes', message);
     return withFallback(message);
   } finally {
     clearTimeout(timeout);
