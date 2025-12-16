@@ -1,26 +1,52 @@
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+
 const STOCK_SYMBOLS = ['TSLA', 'NVDA', 'GOOGL', 'MSFT', 'AMD'];
+
+const FALLBACK_QUOTES = STOCK_SYMBOLS.map((symbol) => ({
+  symbol,
+  name: symbol,
+  price: null,
+  change: null,
+  changePercent: null,
+  currency: 'USD',
+  marketState: 'N/A',
+  updatedAt: null,
+}));
+
+const withFallback = (reason: string) => NextResponse.json({
+  quotes: FALLBACK_QUOTES,
+  fallback: true,
+  reason,
+});
 
 export async function GET(): Promise<NextResponse> {
   const symbols = STOCK_SYMBOLS.join(',');
   const baseUrl = 'https://query1.finance.yahoo.com/v7/finance/quote';
   const url = `${baseUrl}?symbols=${symbols}`;
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8_000);
+
   try {
-    const response = await fetch(url, { cache: 'no-store' });
+    const response = await fetch(
+      url,
+      { cache: 'no-store', signal: controller.signal },
+    );
 
     if (!response.ok) {
-      return NextResponse.json(
-        { error: 'Failed to fetch quotes' },
-        { status: response.status },
-      );
+      return withFallback(`Failed to fetch quotes: ${response.status}`);
     }
 
     const data = await response.json() as {
       quoteResponse?: { result?: Record<string, unknown>[] };
     };
     const results = data.quoteResponse?.result ?? [];
+
+    if (!Array.isArray(results) || results.length === 0) {
+      return withFallback('No quote data returned');
+    }
 
     const quotes = results.map((quote) => {
       const item = quote as Record<string, unknown>;
@@ -49,11 +75,11 @@ export async function GET(): Promise<NextResponse> {
       };
     });
 
-    return NextResponse.json({ quotes });
+    return NextResponse.json({ quotes, fallback: false });
   } catch (error) {
-    return NextResponse.json(
-      { error: (error as Error).message },
-      { status: 500 },
-    );
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return withFallback(message);
+  } finally {
+    clearTimeout(timeout);
   }
 }

@@ -13,6 +13,12 @@ type StockQuote = {
   updatedAt: string | null;
 };
 
+type StockResponse = {
+  quotes?: StockQuote[];
+  fallback?: boolean;
+  reason?: string;
+};
+
 const REFRESH_INTERVAL_MS = 5_000;
 const STOCK_SYMBOLS = ['TSLA', 'NVDA', 'GOOGL', 'MSFT', 'AMD'];
 
@@ -20,18 +26,24 @@ export default function StocksPage() {
   const [quotes, setQuotes] = useState<StockQuote[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [isFallback, setIsFallback] = useState(false);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
 
   const fetchQuotes = async () => {
     try {
       setError(null);
+      setIsFallback(false);
+      setFallbackReason(null);
       const response = await fetch('/api/stocks', { cache: 'no-store' });
 
       if (!response.ok) {
         throw new Error('无法获取股票价格');
       }
 
-      const data = await response.json() as { quotes?: StockQuote[] };
+      const data = await response.json() as StockResponse;
       setQuotes(data.quotes ?? []);
+      setIsFallback(Boolean(data.fallback));
+      setFallbackReason(data.reason ?? null);
       setLastUpdated(new Date().toISOString());
     } catch (err) {
       setError((err as Error).message);
@@ -69,6 +81,29 @@ export default function StocksPage() {
           'dark:border-neutral-800 dark:bg-neutral-900',
         ].join(' ')}
       >
+        {(error || isFallback) && (
+          <div
+            className={[
+              'flex flex-col gap-1 border-b border-neutral-200 px-4',
+              'py-2 text-sm',
+              'dark:border-neutral-800',
+              error
+                ? 'bg-red-50 text-red-700 dark:bg-red-950/40'
+                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40',
+            ].join(' ')}
+          >
+            {error && (
+              <div>获取数据时出现问题：{error}</div>
+            )}
+            {isFallback && (
+              <div>
+                当前显示演示数据，无法连接实时行情源。
+                {fallbackReason && ` 详细信息：${fallbackReason}`}
+              </div>
+            )}
+          </div>
+        )}
+
         <div
           className={[
             'flex flex-wrap items-center justify-between gap-4',
@@ -91,17 +126,6 @@ export default function StocksPage() {
             </span>
           </div>
         </div>
-
-        {error && (
-          <div
-            className={[
-              'border-b border-neutral-200 bg-red-50 px-4 py-2 text-sm',
-              'text-red-700 dark:border-neutral-800 dark:bg-red-950/40',
-            ].join(' ')}
-          >
-            获取数据时出现问题：{error}
-          </div>
-        )}
 
         <div className="overflow-x-auto">
           <table
