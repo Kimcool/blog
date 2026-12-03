@@ -16,9 +16,7 @@ Open http://localhost:1313/blog/. `baseURL` in `hugo.toml` is `https://kimcool.g
 
 ## GitHub Pages
 
-Pushes to `main` build the site and deploy it with GitHub Actions. The published URL is https://kimcool.github.io/blog/.
-
-https://kimcool.github.io/ is a different site. It is published from [Kimcool/kimcool.github.com](https://github.com/Kimcool/kimcool.github.com) (`master`, legacy user Pages) and is not updated by this repository.
+This repository does not publish to GitHub Pages. https://kimcool.github.io/ is a different site, published from [Kimcool/kimcool.github.com](https://github.com/Kimcool/kimcool.github.com) (`master`, legacy user Pages).
 
 ## Add a photo
 
