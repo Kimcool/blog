@@ -1,0 +1,33 @@
+{{- $photos := partial "public-photos.html" . -}}
+<aside class="sidebar">
+  {{- with site.Params.about -}}
+  <p class="about">{{ . }}</p>
+  {{- end -}}
+  {{- if gt (len $photos) 0 -}}
+  <section class="side-block">
+    <h2>Recents</h2>
+    <a href="{{ "recents/" | relURL }}">Recent Photos <span>{{ len $photos }}</span></a>
+  </section>
+  {{- end -}}
+  {{- $groups := slice
+    (dict "title" "Tags" "key" "tags")
+    (dict "title" "Cameras" "key" "cameras")
+    (dict "title" "Lenses" "key" "lenses")
+    (dict "title" "Recipes" "key" "recipes")
+    (dict "title" "Films" "key" "films")
+  -}}
+  {{- range $group := $groups -}}
+    {{- $tax := index site.Taxonomies $group.key -}}
+    {{- if and $tax (gt (len $tax) 0) -}}
+    <section class="side-block">
+      <h2>{{ $group.title }}</h2>
+      {{- range $tax.ByCount -}}
+        {{- $n := len (where (where .Pages "Section" "photos") "Params.private" "ne" true) -}}
+        {{- if gt $n 0 -}}
+        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ $n }}</span></a>
+        {{- end -}}
+      {{- end -}}
+    </section>
+    {{- end -}}
+  {{- end -}}
+</aside>

@@ -1,0 +1,80 @@
+# Photo Blog — Hugo site.
+# The previous app was the Next.js exif-photo-blog template. Photos lived in
+# Postgres, not in this repository, so this site starts empty and reads photos
+# from content/photos. Set baseURL before you publish.
+
+# Project site for Kimcool/blog. The root https://kimcool.github.io/ is the
+# separate user site (Kimcool/kimcool.github.com) and is not this repo.
+baseURL = "https://kimcool.github.io/blog/"
+languageCode = "en"
+title = "Photo Blog"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 1000
+
+[params]
+  description = "Photo Blog"
+  # Shown at the top right. Falls back to the site title.
+  navTitle = "Photo Blog"
+  navCaption = ""
+  # Optional sidebar blurb (plain text).
+  about = ""
+  # false matches the template default: full-frame homepage, grid at /grid/.
+  gridHomepage = false
+  repoName = "exif-photo-blog"
+  repoURL = "https://github.com/sambecker/exif-photo-blog"
+  # The Next app served /rss.xml only when NEXT_PUBLIC_SITE_FEEDS=1.
+  # Set this to true and add RSS under [outputs] home to publish the feed.
+  siteFeeds = false
+
+[taxonomies]
+  tag = "tags"
+  camera = "cameras"
+  lens = "lenses"
+  recipe = "recipes"
+  film = "films"
+  focal = "focals"
+  year = "years"
+
+[permalinks]
+  [permalinks.page]
+    photos = "p/:slug/"
+  [permalinks.term]
+    tags = "tag/:slug/"
+    cameras = "shot-on/:slug/"
+    lenses = "lens/:slug/"
+    recipes = "recipe/:slug/"
+    films = "film/:slug/"
+    focals = "focal/:slug/"
+    years = "year/:slug/"
+  [permalinks.taxonomy]
+    tags = "tag/"
+    cameras = "shot-on/"
+    lenses = "lens/"
+    recipes = "recipe/"
+    films = "film/"
+    focals = "focal/"
+    years = "year/"
+
+# Home RSS is off, matching the Next app default (the /rss.xml route 404s
+# unless feeds are enabled). To turn the feed on:
+#   home = ["HTML", "RSS"]
+# and set params.siteFeeds = true. layouts/_default/rss.xml is ready.
+[outputs]
+  home = ["HTML"]
+  page = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediaType = "application/rss+xml"
+    baseName = "rss"
+    rel = "alternate"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false

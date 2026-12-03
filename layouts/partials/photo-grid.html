@@ -1,0 +1,19 @@
+{{- $photos := .photos -}}
+{{- $current := .current -}}
+<div class="photo-grid" data-sortable>
+  {{- range $photos -}}
+    {{- $src := partial "photo-src.html" . -}}
+    {{- $title := .Title -}}
+    {{- $selected := false -}}
+    {{- if $current -}}
+      {{- $selected = eq .RelPermalink $current.RelPermalink -}}
+    {{- end -}}
+    <a class="tile{{ if $selected }} is-selected{{ end }}" href="{{ .RelPermalink }}">
+      {{- with $src -}}
+      <img src="{{ . }}" alt="{{ $title }}" loading="lazy">
+      {{- else -}}
+      <span class="tile-fallback">{{ $title }}</span>
+      {{- end -}}
+    </a>
+  {{- end -}}
+</div>

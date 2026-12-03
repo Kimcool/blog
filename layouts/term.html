@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{- $photos := where (where .Pages "Section" "photos") "Params.private" "ne" true -}}
+  {{- $photos = $photos.ByDate.Reverse -}}
+  {{- $header := partial "set-header.html" (dict "page" . "photos" $photos) -}}
+  {{ partial "grid-page.html" (dict "photos" $photos "header" $header) }}
+{{ end }}

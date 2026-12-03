@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <div class="app-grid">
+    <div class="app-grid-main">
+      <header class="set-header">
+        <h1>{{ .Title }}</h1>
+      </header>
+      <div class="term-index">
+        {{- range .Data.Terms.ByCount -}}
+          {{- $n := len (where (where .Pages "Section" "photos") "Params.private" "ne" true) -}}
+          {{- if gt $n 0 -}}
+          <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ $n }}</span></a>
+          {{- end -}}
+        {{- end -}}
+      </div>
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+{{ end }}

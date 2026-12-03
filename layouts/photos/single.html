@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{- $photos := partial "public-photos.html" . -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- range $i, $p := $photos -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+      {{- if gt $i 0 -}}
+        {{- $next = index $photos (sub $i 1) -}}
+      {{- end -}}
+      {{- if lt (add $i 1) (len $photos) -}}
+        {{- $prev = index $photos (add $i 1) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <div class="app-grid detail-header">
+    <div class="app-grid-main detail-heading">
+      <h1>{{ .Title }}</h1>
+      <div class="prev-next">
+        {{- if $next -}}
+        <a data-nav="prev" href="{{ $next.RelPermalink }}">Previous</a>
+        {{- end -}}
+        {{- if $prev -}}
+        <a data-nav="next" href="{{ $prev.RelPermalink }}">Next</a>
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+  {{ partial "photo-large.html" (dict "page" . "showTitle" false "linkImage" false) }}
+  {{- if gt (len $photos) 0 -}}
+  <div class="app-grid related">
+    <div class="app-grid-main">
+      {{ partial "photo-grid.html" (dict "photos" $photos "current" .) }}
+    </div>
+  </div>
+  {{- end -}}
+{{ end }}

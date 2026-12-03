@@ -1,0 +1,49 @@
+{{- $gridHome := site.Params.gridHomepage -}}
+{{- $onGrid := or (eq .Layout "grid") (and $gridHome .IsHome) -}}
+{{- $onFull := or (eq .Layout "full") (and (not $gridHome) .IsHome) -}}
+{{- $showSort := or .IsHome (eq .Layout "grid") (eq .Layout "full") -}}
+{{- $fullHref := cond $gridHome ("full/" | relURL) (relURL "") -}}
+{{- $gridHref := cond $gridHome (relURL "") ("grid/" | relURL) -}}
+{{- $caption := site.Params.navCaption -}}
+<div class="app-grid nav-grid">
+  <div class="app-grid-main">
+    <nav class="site-nav{{ if $caption }} has-caption{{ end }}">
+      <div class="nav-tools">
+        <div class="switcher" role="group" aria-label="View">
+          <a data-nav="{{ cond $gridHome "grid" "full" }}" class="switcher-item{{ if or (and $gridHome $onGrid) (and (not $gridHome) $onFull) }} is-active{{ end }}" href="{{ cond $gridHome $gridHref $fullHref }}" title="{{ cond $gridHome "Grid" "Full" }}">
+            {{- if $gridHome -}}
+              {{ partial "icon-grid.html" . }}
+            {{- else -}}
+              {{ partial "icon-full.html" . }}
+            {{- end -}}
+          </a>
+          <a data-nav="{{ cond $gridHome "full" "grid" }}" class="switcher-item{{ if or (and $gridHome $onFull) (and (not $gridHome) $onGrid) }} is-active{{ end }}" href="{{ cond $gridHome $fullHref $gridHref }}" title="{{ cond $gridHome "Full" "Grid" }}">
+            {{- if $gridHome -}}
+              {{ partial "icon-full.html" . }}
+            {{- else -}}
+              {{ partial "icon-grid.html" . }}
+            {{- end -}}
+          </a>
+        </div>
+        {{- if $showSort -}}
+        <div class="switcher switcher-borderless sort-switcher">
+          <button type="button" class="switcher-item" data-sort-toggle data-order="desc" title="View oldest" aria-label="Sort">
+            {{ partial "icon-sort.html" . }}
+          </button>
+        </div>
+        {{- end -}}
+        <div class="switcher switcher-borderless">
+          <button type="button" class="switcher-item" data-search-open title="Search" aria-label="Search">
+            {{ partial "icon-search.html" . }}
+          </button>
+        </div>
+      </div>
+      <div class="nav-id">
+        <a class="nav-title" href="{{ relURL "" }}">{{ site.Params.navTitle | default site.Title }}</a>
+        {{- with $caption -}}
+        <div class="nav-caption">{{ . }}</div>
+        {{- end -}}
+      </div>
+    </nav>
+  </div>
+</div>

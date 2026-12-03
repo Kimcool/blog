@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <div class="shell">
+    {{ partial "nav.html" . }}
+    <main class="site-main">
+      <div class="app-grid">
+        <div class="app-grid-main status-page">
+          <h1>404</h1>
+          <p><span class="missing-path" data-path>This page</span> could not be found</p>
+          <a class="home-link" href="{{ relURL "" }}">Return Home</a>
+        </div>
+      </div>
+    </main>
+    {{ partial "footer.html" . }}
+  </div>
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+</body>
+</html>

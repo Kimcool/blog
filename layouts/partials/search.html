@@ -1,0 +1,15 @@
+{{- $photos := partial "public-photos.html" . -}}
+{{- $items := slice -}}
+{{- range $photos -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "kind" "Photo") -}}
+{{- end -}}
+{{- $items = $items | append (dict "title" "Full" "url" (relURL "") "kind" "View") -}}
+{{- $items = $items | append (dict "title" "Grid" "url" ("grid/" | relURL) "kind" "View") -}}
+{{- $items = $items | append (dict "title" "Recent Photos" "url" ("recents/" | relURL) "kind" "View") -}}
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search photos">
+    <input id="search-input" type="search" placeholder="Search photos, views ..." autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script type="application/json" id="photo-index">{{ $items | jsonify | safeJS }}</script>
