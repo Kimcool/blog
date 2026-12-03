@@ -3,7 +3,7 @@
 {{- range $photos -}}
   {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "kind" "Photo") -}}
 {{- end -}}
-{{- $items = $items | append (dict "title" "Full" "url" ("/" | relURL) "kind" "View") -}}
+{{- $items = $items | append (dict "title" "Full" "url" (relURL "") "kind" "View") -}}
 {{- $items = $items | append (dict "title" "Grid" "url" ("grid/" | relURL) "kind" "View") -}}
 {{- $items = $items | append (dict "title" "Recent Photos" "url" ("recents/" | relURL) "kind" "View") -}}
 <div class="search-dialog" id="search-dialog" hidden>

@@ -12,9 +12,13 @@ Install [Hugo](https://gohugo.io/installation/) (the extended edition is not req
 hugo server
 ```
 
-Open http://localhost:1313/.
+Open http://localhost:1313/blog/. `baseURL` in `hugo.toml` is `https://kimcool.github.io/blog/`, the project-site address for this repository. `hugo server` keeps that path on localhost.
 
-Before you publish, set `baseURL` in `hugo.toml` to the site’s public address.
+## GitHub Pages
+
+Pushes to `main` build the site and deploy it with GitHub Actions. The published URL is https://kimcool.github.io/blog/.
+
+https://kimcool.github.io/ is a different site. It is published from [Kimcool/kimcool.github.com](https://github.com/Kimcool/kimcool.github.com) (`master`, legacy user Pages) and is not updated by this repository.
 
 ## Add a photo
 
@@ -58,6 +62,8 @@ build:
 ```
 
 ## Routes
+
+Paths below are relative to the site root, `https://kimcool.github.io/blog/` (locally, `http://localhost:1313/blog/`).
 
 | Page | URL |
 | --- | --- |

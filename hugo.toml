@@ -3,7 +3,9 @@
 # Postgres, not in this repository, so this site starts empty and reads photos
 # from content/photos. Set baseURL before you publish.
 
-baseURL = "http://localhost:1313/"
+# Project site for Kimcool/blog. The root https://kimcool.github.io/ is the
+# separate user site (Kimcool/kimcool.github.com) and is not this repo.
+baseURL = "https://kimcool.github.io/blog/"
 languageCode = "en"
 title = "Photo Blog"
 enableRobotsTXT = true
@@ -37,23 +39,23 @@ enableRobotsTXT = true
 
 [permalinks]
   [permalinks.page]
-    photos = "/p/:slug/"
+    photos = "p/:slug/"
   [permalinks.term]
-    tags = "/tag/:slug/"
-    cameras = "/shot-on/:slug/"
-    lenses = "/lens/:slug/"
-    recipes = "/recipe/:slug/"
-    films = "/film/:slug/"
-    focals = "/focal/:slug/"
-    years = "/year/:slug/"
+    tags = "tag/:slug/"
+    cameras = "shot-on/:slug/"
+    lenses = "lens/:slug/"
+    recipes = "recipe/:slug/"
+    films = "film/:slug/"
+    focals = "focal/:slug/"
+    years = "year/:slug/"
   [permalinks.taxonomy]
-    tags = "/tag/"
-    cameras = "/shot-on/"
-    lenses = "/lens/"
-    recipes = "/recipe/"
-    films = "/film/"
-    focals = "/focal/"
-    years = "/year/"
+    tags = "tag/"
+    cameras = "shot-on/"
+    lenses = "lens/"
+    recipes = "recipe/"
+    films = "film/"
+    focals = "focal/"
+    years = "year/"
 
 # Home RSS is off, matching the Next app default (the /rss.xml route 404s
 # unless feeds are enabled). To turn the feed on:

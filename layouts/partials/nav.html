@@ -2,8 +2,8 @@
 {{- $onGrid := or (eq .Layout "grid") (and $gridHome .IsHome) -}}
 {{- $onFull := or (eq .Layout "full") (and (not $gridHome) .IsHome) -}}
 {{- $showSort := or .IsHome (eq .Layout "grid") (eq .Layout "full") -}}
-{{- $fullHref := cond $gridHome ("/full/" | relURL) ("/" | relURL) -}}
-{{- $gridHref := cond $gridHome ("/" | relURL) ("/grid/" | relURL) -}}
+{{- $fullHref := cond $gridHome ("full/" | relURL) (relURL "") -}}
+{{- $gridHref := cond $gridHome (relURL "") ("grid/" | relURL) -}}
 {{- $caption := site.Params.navCaption -}}
 <div class="app-grid nav-grid">
   <div class="app-grid-main">
@@ -39,7 +39,7 @@
         </div>
       </div>
       <div class="nav-id">
-        <a class="nav-title" href="{{ "/" | relURL }}">{{ site.Params.navTitle | default site.Title }}</a>
+        <a class="nav-title" href="{{ relURL "" }}">{{ site.Params.navTitle | default site.Title }}</a>
         {{- with $caption -}}
         <div class="nav-caption">{{ . }}</div>
         {{- end -}}
