@@ -1,0 +1,14 @@
+{{- $photos := .photos -}}
+{{- if eq (len $photos) 0 -}}
+  {{ partial "empty.html" . }}
+{{- else -}}
+<div class="app-grid">
+  <div class="app-grid-main">
+    {{- with .header -}}
+      {{ . }}
+    {{- end -}}
+    {{ partial "photo-grid.html" (dict "photos" $photos "current" .current) }}
+  </div>
+  {{ partial "sidebar.html" . }}
+</div>
+{{- end -}}

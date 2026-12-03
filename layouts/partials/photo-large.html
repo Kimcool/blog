@@ -1,0 +1,26 @@
+{{- $p := .page -}}
+{{- $src := partial "photo-src.html" $p -}}
+<article class="app-grid photo-large">
+  <div class="app-grid-main">
+    {{- if .linkImage -}}
+    <a class="photo-frame" href="{{ $p.RelPermalink }}">
+      {{- with $src -}}
+      <img src="{{ . }}" alt="{{ $p.Title }}">
+      {{- else -}}
+      <span class="photo-fallback">{{ $p.Title }}</span>
+      {{- end -}}
+    </a>
+    {{- else -}}
+    <div class="photo-frame">
+      {{- with $src -}}
+      <img src="{{ . }}" alt="{{ $p.Title }}">
+      {{- else -}}
+      <span class="photo-fallback">{{ $p.Title }}</span>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+  <div class="app-grid-side photo-meta">
+    {{ partial "photo-meta.html" (dict "page" $p "showTitle" .showTitle) }}
+  </div>
+</article>

@@ -1,0 +1,29 @@
+{{- $page := .page -}}
+{{- $photos := .photos -}}
+{{- $tax := $page.Data.Plural | default "" -}}
+{{- $n := len $photos -}}
+{{- $label := .label | default $page.Title -}}
+{{- $noun := cond (eq $n 1) "Photo" "Photos" -}}
+{{- $desc := printf "%d %s" $n $noun -}}
+{{- if eq $tax "tags" -}}
+  {{- $desc = printf "%d Tagged %s" $n $noun -}}
+{{- else if eq $tax "recipes" -}}
+  {{- $desc = printf "%d Recipe %s" $n $noun -}}
+{{- end -}}
+<header class="set-header">
+  <h1>{{ $label }}</h1>
+  <p class="set-desc">{{ $desc }}</p>
+  <p class="set-range">
+    {{- if gt $n 0 -}}
+      {{- $newest := index $photos 0 -}}
+      {{- $oldest := index $photos (sub $n 1) -}}
+      {{- $end := $newest.Date.Format "Jan 2006" -}}
+      {{- $start := $oldest.Date.Format "Jan 2006" -}}
+      {{- if eq $start $end -}}
+        {{ $start }}
+      {{- else -}}
+        {{ $end }}<br>&ndash; {{ $start }}
+      {{- end -}}
+    {{- end -}}
+  </p>
+</header>

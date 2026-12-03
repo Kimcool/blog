@@ -1,0 +1,20 @@
+{{- $p := . -}}
+{{- $src := "" -}}
+{{- with $p.Params.image -}}
+  {{- $name := . -}}
+  {{- with $p.Resources.GetMatch $name -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- $src = $name | relURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- $patterns := slice "*.jpg" "*.jpeg" "*.png" "*.webp" "*.gif" "*.JPG" "*.JPEG" "*.PNG" "*.WEBP" -}}
+  {{- range $patterns -}}
+    {{- if not $src -}}
+      {{- with $p.Resources.GetMatch . -}}
+        {{- $src = .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

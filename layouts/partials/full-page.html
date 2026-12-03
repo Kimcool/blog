@@ -1,0 +1,10 @@
+{{- $photos := .photos -}}
+{{- if eq (len $photos) 0 -}}
+  {{ partial "empty.html" . }}
+{{- else -}}
+<div class="full-stack" data-sortable>
+  {{- range $photos -}}
+    {{ partial "photo-large.html" (dict "page" . "showTitle" true "linkImage" true) }}
+  {{- end -}}
+</div>
+{{- end -}}

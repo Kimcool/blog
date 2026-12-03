@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{- if eq .Section "photos" -}}
+    {{ partial "grid-page.html" (dict "photos" (partial "public-photos.html" .)) }}
+  {{- else -}}
+  <div class="app-grid">
+    <div class="app-grid-main prose">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </div>
+  </div>
+  {{- end -}}
+{{ end }}

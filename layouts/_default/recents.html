@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{- $photos := partial "public-photos.html" . -}}
+  {{- $header := partial "set-header.html" (dict "page" . "photos" $photos "label" "Recent Photos") -}}
+  {{ partial "grid-page.html" (dict "photos" $photos "header" $header) }}
+{{ end }}

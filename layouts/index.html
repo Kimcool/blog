@@ -1,0 +1,8 @@
+{{ define "main" }}
+  {{- $photos := partial "public-photos.html" . -}}
+  {{- if site.Params.gridHomepage -}}
+    {{ partial "grid-page.html" (dict "photos" $photos) }}
+  {{- else -}}
+    {{ partial "full-page.html" (dict "photos" $photos) }}
+  {{- end -}}
+{{ end }}

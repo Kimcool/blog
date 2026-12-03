@@ -1,0 +1,65 @@
+{{- $p := .page -}}
+{{- $showTitle := .showTitle -}}
+<div class="meta-col">
+  {{- if and $showTitle $p.Title -}}
+  <h2 class="meta-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+  {{- end -}}
+  {{- $caption := $p.Params.caption | default ($p.Plain | strings.TrimSpace) -}}
+  {{- with $caption -}}
+  <p class="caption">{{ . }}</p>
+  {{- end -}}
+  <div class="meta-links">
+    {{- range $p.GetTerms "cameras" -}}
+    <a class="meta-camera" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end -}}
+    {{- range $p.GetTerms "lenses" -}}
+    <a class="meta-lens" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end -}}
+    {{- range $p.GetTerms "recipes" -}}
+    <a class="meta-recipe" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end -}}
+    {{- with $p.GetTerms "tags" -}}
+    <div class="tag-list">
+      {{- range . -}}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+</div>
+<div class="exif-col">
+  {{- $focal := $p.Params.focal -}}
+  {{- $aperture := $p.Params.aperture -}}
+  {{- $exposure := $p.Params.exposure -}}
+  {{- $iso := $p.Params.iso -}}
+  {{- $ev := $p.Params.exposureCompensation -}}
+  {{- $hasExif := or $focal $aperture $exposure $iso $ev ($p.GetTerms "focals") ($p.GetTerms "films") -}}
+  {{- if $hasExif -}}
+  <ul class="exif">
+    {{- if or $focal ($p.GetTerms "focals") -}}
+    <li>
+      {{- with $p.GetTerms "focals" -}}
+        {{- with index . 0 -}}
+        <a href="{{ .RelPermalink }}">{{ $focal | default .Title }}</a>
+        {{- end -}}
+      {{- else -}}
+        {{ $focal }}
+      {{- end -}}
+    </li>
+    {{- end -}}
+    {{- with $aperture }}<li>{{ . }}</li>{{ end -}}
+    {{- with $exposure }}<li>{{ . }}</li>{{ end -}}
+    {{- with $iso }}<li>{{ . }}</li>{{ end -}}
+    {{- if or $ev $aperture $exposure $iso $focal -}}
+    <li>{{ $ev | default "0ev" }}</li>
+    {{- end -}}
+  </ul>
+  {{- end -}}
+  {{- range $p.GetTerms "films" -}}
+  <a class="meta-film" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end -}}
+  <time class="photo-date" datetime="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" title="Taken: {{ $p.Date.Format "02 Jan 2006 3:04pm" | upper }}">
+    <span class="date-short">{{ $p.Date.Format "02 Jan 2006" }}</span>
+    <span class="date-long">{{ $p.Date.Format "02 Jan 2006 3:04pm" }}</span>
+  </time>
+</div>
